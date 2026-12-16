@@ -43,8 +43,6 @@ jobs:
           flutter-version: ${{ matrix.flutter-version || env.FLUTTER_STABLE_VERSION }}
           channel: stable
           cache: true
-          # Rotate the Windows SDK cache to exercise extraction without the workaround.
-          cache-key: ${{ runner.os == 'Windows' && 'flutter-:os:-:channel:-:version:-:arch:-:hash:-action-v2.24.0' || '' }}
 
       - name: Install dependencies
         run: flutter pub get
